@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: cars
+    columns:
+      - name: id
+        tests:
+          - unique
+          - not_null
+      - name: brand
+        tests:
+          - not_null
+      - name: model
+        tests:
+          - unique
+          - not_null
+
+  - name: reviews
+    columns:
+      - name: id
+        tests:
+          - unique
+          - not_null
+      - name: car_id
+        tests:
+          - relationships:
+              to: ref('car')
+              field: id
+      - name: score
+        tests:
+          - not_null
+      - name: description
+  
+  - name: cars_with_average_rating
+    columns:
+      - name: brand
+        tests:
+          - not_null
+      - name: model
+        tests:
+          - not_null
+      - name: average_rating
